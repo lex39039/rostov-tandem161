@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор стоимости фасадных работ в Ростове-на-Дону — Тандем</title>
+  <meta name="description" content="Рассчитайте онлайн стоимость отделки фасада под ключ в Ростове. Быстрый расчет цены на гибкий кирпич, металлокассеты и ДПК с учетом утепления стен.">
+  <meta name="geo.position" content="47.222078;39.720349">
+  <meta name="geo.placename" content="Ростов-на-Дону, Россия">
+  <meta name="geo.region" content="RU-ROS">
+  <style>
+    :root{--bg-main:#0a0a0a;--bg-section:#121212;--text-primary:#ffffff;--accent:#ff4500;--font-sans:'Helvetica Neue',Arial,sans-serif}
+    .hero-section{background:linear-gradient(rgba(10,10,10,0.85),rgba(10,10,10,0.95)),url('img/calc-bg.webp') no-repeat center/cover;padding:60px 0;text-align:center;border-bottom:2px solid var(--accent)}
+    .hero-title{font-size:30px;font-weight:900;text-transform:uppercase;color:var(--text-primary);line-height:1.2;margin-bottom:15px}
+    .hero-title span{color:var(--accent)}
+    .hero-desc{font-size:15px;color:#a0a0a0;max-width:700px;margin:0 auto 20px;font-weight:700}
+    
+    /* Стили элементов калькулятора */
+    .calc-container{max-width:600px;margin:0 auto;background:#1a1a1a;border:1px solid #262626;padding:30px;border-radius:6px}
+    .calc-label{display:block;font-size:14px;font-weight:700;text-transform:uppercase;margin-bottom:10px;color:#a0a0a0;letter-spacing:0.5px}
+    .calc-select,.calc-input{width:100%;background:#0a0a0a;border:1px solid #262626;color:#fff;padding:12px;font-size:16px;margin-bottom:20px;border-radius:4px;outline:none}
+    .calc-select:focus,.calc-input:focus{border-color:var(--accent)}
+    .checkbox-group{display:flex;align-items:center;gap:10px;margin-bottom:25px;cursor:pointer;font-size:15px;font-weight:700}
+    .checkbox-group input{width:18px;height:18px;accent-color:#10b981}
+    .calc-result-box{background:#121212;border:1px solid #262626;padding:20px;text-align:center;margin-bottom:25px;border-radius:4px}
+    .result-title{font-size:13px;text-transform:uppercase;color:#a0a0a0;margin-bottom:5px;font-weight:700}
+    .result-price{font-size:28px;font-weight:900;color:#10b981}
+    .calc-disclaimer{font-size:11px;color:#666666;line-height:1.4;text-align:justify;margin-top:15px;border-top:1px solid #262626;padding-top:15px}
+    @media(min-width:768px){.hero-section{padding:100px 0}.hero-title{font-size:46px}}
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Тандем",
+    "image": "https://tandem-facad.ru",
+    "telephone": "+7 (999) 000-00-00",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Большая Садовая, д. 100",
+      "addressLocality": "Ростов-на-Дону",
+      "addressRegion": "Ростовская область",
+      "postalCode": "344000",
+      "addressCountry": "RU"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "47.222078",
+      "longitude": "39.720349"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Место под код Яндекс.Метрики и Яндекс.Вебмастера -->
+
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo-block">
+        <div class="logo-title">Тандем</div>
+        <div class="logo-sub">Фасадные работы в Ростове-на-Дону</div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" class="nav-link">Главная</a></li>
+          <li><a href="gibkiy-kirpich.html" class="nav-link">Собственное производство</a></li>
+          <li><a href="chastniy-dom.html" class="nav-link">Фасады для дома</a></li>
+          <li><a href="commerce.html" class="nav-link">Коммерческие фасады</a></li>
+          <li><a href="contacts.html" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-contacts">
+        <a href="tel:+79990000000" class="header-phone">+7 (999) 000-00-00</a>
+        <div class="header-geo">Ростов-на-Дону (47.222078, 39.720349)</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">Онлайн-калькулятор стоимости <span>фасадных работ</span></h1>
+        <p class="hero-desc">Узнайте предварительную стоимость материалов нашего производства и профессионального монтажа за 30 секунд без звонков и визитов в офис.</p>
+      </div>
+    </section>
+
+    <section style="padding: 60px 0;">
+      <div class="container">
+        <div class="calc-container">
+          
+          <label class="calc-label" for="material">1. Выберите тип облицовки:</label>
+          <select id="material" class="calc-select" onchange="calculatePrices()">
+            <option value="1200">Гибкий кирпич Тандем (от 1200 руб/м² с работой)</option>
+            <option value="1650">Премиум ДПК под дерево (от 1650 руб/м² с работой)</option>
+            <option value="2200">Жесткие Металлокассеты B2B (от 2200 руб/м² с работой)</option>
+          </select>
+
+          <label class="calc-label" for="area">2. Введите площадь стен (кв.м):</label>
+          <input type="number" id="area" class="calc-input" value="100" min="1" oninput="calculatePrices()">
+
+          <label class="checkbox-group">
+            <input type="checkbox" id="insulation" onchange="calculatePrices()">
+            <span>Добавить утепление фасада (+500 руб/м²)</span>
+          </label>
+
+          <div class="calc-result-box">
+            <div class="result-title">Ориентировочная стоимость под ключ:</div>
+            <div id="total-price" class="result-price">120 000 руб.</div>
+          </div>
+
+          <!-- Зеленая ссылка-кнопка для отправки Максу в ВК -->
+          <a href="https://vk.com" id="vk-link" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%; display:block;">Отправить этот расчет Максу в ВК →</a>
+
+          <!-- Важная юридическая оговорка по ст. 437 ГК РФ -->
+          <div class="calc-disclaimer">
+            *Внимание: Данный расчет является предварительным и носит исключительно информационный характер. Полученный результат не является публичной офертой, определяемой положениями Статьи 437 Гражданского кодекса РФ. Итоговая стоимость фасадных работ под ключ зависит от архитектурной сложности здания, высотности, состояния несущих стен и фиксируется только в официальном договоре после проведения точных замеров нашим инженером на объекте.
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <div class="logo-title" style="color: var(--text-primary);">Тандем</div>
+        <p>Капитальные и декоративные фасадные работы Тандем ростов на дону. Проектирование, производство материалов, профессиональный монтаж силами опытных бригад.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-title">Навигация</div>
+        <ul style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+          <li><a href="index.html">Главная страница</a></li>
+          <li><a href="gibkiy-kirpich.html">Собственное производство гибкого кирпича</a></li>
+          <li><a href="chastniy-dom.html">Отделка частных домов сайдингом</a></li>
+          <li><a href="commerce.html">Коммерческие фасады B2B</a></li>
+          <li><a href="contacts.html">Контакты и гео-карта</a></li>
+        </ul>
+      </div>
+      <div class="footer-contacts">
+        <div class="footer-contacts-title">Контакты компании</div>
+        <p>Телефон: <a href="tel:+79990000000" style="font-weight: 700;">+7 (999) 000-00-00</a></p>
+        <p>Адрес: г. Ростов-на-Дону, ул. Большая Садовая, д. 100</p>
+        <p style="color: var(--text-muted); font-size: 12px;">Координаты базы: 47.222078, 39.720349</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Компания «Тандем» — Фасадные работы под ключ в Ростове-на-Дону. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Скрипт мгновенного подсчета цены на лету и сборки сообщения для ВК -->
+  <script>
+    function calculatePrices() {
+      const materialPrice = parseFloat(document.getElementById('material').value);
+      const area = parseFloat(document.getElementById('area').value) || 0;
+      const needInsulation = document.getElementById('insulation').checked;
+      
+      const insulationPrice = needInsulation ? 500 : 0;
+      const total = (materialPrice + insulationPrice) * area;
+      
+      // Форматируем вывод цены с пробелами (например, 120 000)
+      document.getElementById('total-price').innerText = total.toLocaleString('ru-RU') + ' руб.';
+      
+      // Автоматически собираем красивый текст сообщения для ВК
+      const materialText = document.getElementById('material').options[document.getElementById('material').selectedIndex].text.split(' (')[0];
+      const insulationText = needInsulation ? 'С утеплением' : 'Без утепления';
+      const message = encodeURIComponent(`Привет! Я рассчитал фасад на сайте. Материал: ${materialText}, Площадь: ${area} кв.м, ${insulationText}. Ориентировочная стоимость: ${total.toLocaleString('ru-RU')} руб. Хочу уточнить детали.`);
+      
+      // Обновляем ссылку на ВК, чтобы текст прилетал автоматически
+      document.getElementById('vk-link').href = `https://vk.com&text=${message}`;
+    }
+    // Запускаем расчет при первой загрузке страницы
+    calculatePrices();
+  </script>
+
+</body>
+</html>
